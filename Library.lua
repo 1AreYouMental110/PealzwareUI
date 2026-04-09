@@ -67,6 +67,7 @@ return function(repoOrOptions)
         Divider = loadRemote('controls/Divider.lua'),
         Dropdown = loadRemote('controls/Dropdown.lua'),
         KeyPicker = loadRemote('controls/KeyPicker.lua'),
+        Label = loadRemote('controls/Label.lua'),
         Slider = loadRemote('controls/Slider.lua'),
         Targets = loadRemote('controls/Targets.lua'),
         TextBox = loadRemote('controls/TextBox.lua'),
@@ -182,6 +183,18 @@ return function(repoOrOptions)
                 lib.Options[settings.Name] = option
                 if option.Type == 'Toggle' then
                     lib.Toggles[settings.Name] = option
+                end
+            end
+            -- OnChanged compatibility: wraps Function so callers
+            -- can attach callbacks after creation (PealLib pattern).
+            if option and not option.OnChanged then
+                option.OnChanged = function(self, fn)
+                    local prev = settings.Function or function() end
+                    settings.Function = function(...)
+                        prev(...)
+                        fn(...)
+                    end
+                    return self
                 end
             end
             return option
