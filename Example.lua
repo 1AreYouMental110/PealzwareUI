@@ -1,4 +1,4 @@
-local repo = 'https://raw.githubusercontent.com/pealz1/PealzwareUI/main/'
+local repo = 'https://raw.githubusercontent.com/1AreYouMental110/PealzwareUI/main/'
 
 local loadLibrary = assert(loadstring(game:HttpGet(repo .. 'Library.lua')))
 local Library = loadLibrary()(repo)

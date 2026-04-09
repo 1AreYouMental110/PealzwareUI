@@ -5,7 +5,7 @@ Multi-file extraction of the Pealzware `modern.lua` clickgui with the reusable U
 ## Loader
 
 ```lua
-local repo = "https://raw.githubusercontent.com/pealz1/PealzwareUI/main/"
+local repo = "https://raw.githubusercontent.com/1AreYouMental110/PealzwareUI/main/"
 local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()(repo)
 ```
 
